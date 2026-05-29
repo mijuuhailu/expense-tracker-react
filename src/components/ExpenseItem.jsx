@@ -10,11 +10,11 @@ function ExpenseItem({ expense, removeExpense }) {
   return (
     <tr className={`${bgColor} border-b`}>
 
-      <td className="p-4 font-medium">
+      <td className="p-4 text-gray-900">
         {expense.title}
       </td>
 
-      <td className="p-4 font-semibold">
+      <td className="p-4 text-gray-900">
         ${expense.amount}
       </td>
 

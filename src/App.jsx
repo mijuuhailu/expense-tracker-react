@@ -5,6 +5,7 @@ function App() {
   const [expenses, setExpenses] = useState([])
   const [title, setTitle] = useState("")
   const [amount, setAmount] = useState("")
+  const [darkMode, setDarkMode] = useState(false)
 
 
 
@@ -36,31 +37,55 @@ function App() {
 
 return (
 
-  <div className="
-    min-h-screen
-    bg-gray-100
-    flex
-    justify-center
-    items-start
-    p-10
-  ">
+  <div className={`
+  min-h-screen
+  flex
+  justify-center
+  items-start
+  p-10
+  transition-colors
+  duration-300
 
-    <div className="
-      w-full
-      max-w-3xl
-      bg-white
-      p-8
-      rounded-2xl
-      shadow-xl
-    ">
+  ${darkMode ? "bg-gray-900" : "bg-gray-100"}
+`}>
 
-      <h1 className="
-        text-4xl
-        font-bold
-        text-center
-        mb-8
-        text-gray-800
-      ">
+      <div className={`
+    w-full
+    max-w-3xl
+    p-8
+    rounded-2xl
+    shadow-xl
+    transition-colors
+    duration-300
+
+    ${darkMode ? "bg-gray-800 text-white" : "bg-white text-black"}
+  `}>
+      <div className="flex justify-end mb-4">
+
+    <button
+      onClick={() => setDarkMode(!darkMode)}
+      className="
+        px-4
+        py-2
+        rounded-xl
+        font-semibold
+        transition
+        bg-gray-800
+        text-white
+      "
+    >
+      {darkMode ? "Light Mode" : "Dark Mode"}
+    </button>
+
+  </div>
+
+      <h1 className={`
+          text-4xl
+          font-bold
+          text-center
+          mb-8
+          ${darkMode ? "text-white" : "text-gray-800"}
+        `}>
         Expense Tracker
       </h1>
 
@@ -75,7 +100,7 @@ return (
           placeholder="Expense title"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          className="
+          className={`
             flex-1
             p-3
             border
@@ -83,7 +108,11 @@ return (
             outline-none
             focus:ring-2
             focus:ring-blue-400
-          "
+
+            ${darkMode
+              ? "bg-gray-700 text-white border-gray-600"
+              : "bg-white text-black"}
+          `}
         />
 
         <input
@@ -91,15 +120,19 @@ return (
           placeholder="Amount"
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
-          className="
-            w-40
+          className={`
+            flex-1
             p-3
             border
             rounded-xl
             outline-none
             focus:ring-2
             focus:ring-blue-400
-          "
+
+            ${darkMode
+              ? "bg-gray-700 text-white border-gray-600"
+              : "bg-white text-black"}
+          `}
         />
 
         <button
@@ -130,7 +163,11 @@ return (
             overflow-hidden
           ">
 
-            <thead className="bg-gray-800 text-white">
+            <thead className={`
+              ${darkMode
+                ? "bg-gray-900 text-white"
+                : "bg-gray-600 text-white"}
+            `}>
 
               <tr>
                 <th className="p-4 text-left">Title</th>
